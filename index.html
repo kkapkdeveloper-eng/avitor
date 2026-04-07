@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator Crash Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="registrationOverlay" class="overlay">
+        <div class="modal">
+            <h2 id="authTitle">Welcome to AVIATOR PRO!</h2>
+            <p id="authSubtitle">Please enter your details to start.</p>
+            <input type="text" id="usernameInput" placeholder="Enter your name" maxlength="12">
+            <input type="tel" id="phoneInput" placeholder="Phone Number" maxlength="10">
+            <input type="text" id="emailInput" placeholder="Email ID">
+            <input type="password" id="passwordInput" placeholder="Password" minlength="6">
+            <input type="text" id="refInput" placeholder="Referral Code (Optional)" maxlength="10">
+            <button id="registerButton">Start Playing</button>
+            <p class="auth-switch-text">
+                <span id="authSwitchLabel">Already have an account?</span>
+                <button id="authSwitchBtn" type="button" class="auth-switch-btn">Login</button>
+            </p>
+        </div>
+    </div>
+
+    <div id="profileOverlay" class="overlay hidden">
+        <div class="modal">
+            <h2>User Profile</h2>
+            <div class="profile-details">
+                <p><strong>Name:</strong> <span id="pName"></span></p>
+                <p><strong>Phone:</strong> <span id="pPhone"></span></p>
+                <p><strong>Email:</strong> <span id="pEmail"></span></p>
+                <p><strong>Referral Code:</strong> <span id="pRefCode" style="color: #4caf50; font-weight: bold;"></span></p>
+            </div>
+            <div class="profile-actions">
+                <button id="btnDeposit" class="btn-action">Deposit</button>
+                <button id="btnWithdraw" class="btn-action">Withdraw</button>
+                <button id="btnHistory" class="btn-action" style="background-color: #03a9f4;">History</button>
+                <button id="btnRefer" class="btn-action" style="background-color: #9c27b0;">Refer</button>
+                <button id="btnSwitchAccount" class="btn-action">Switch Account</button>
+            </div>
+            <button id="closeProfileBtn" class="btn-bet">Close</button>
+        </div>
+    </div>
+
+    <div id="historyOverlay" class="overlay hidden">
+        <div class="modal history-modal">
+            <h2>Your History</h2>
+            <div id="historyList" class="history-list"></div>
+            <div class="modal-buttons">
+                <button id="closeHistoryBtn" class="btn-bet">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="walletOverlay" class="overlay hidden">
+        <div class="modal">
+            <h2 id="walletTitle">Deposit Money</h2>
+            <input type="text" id="walletUpiId" class="hidden" placeholder="Enter UPI ID">
+            <input type="number" id="walletAmount" placeholder="Enter Amount">
+            <p id="walletError" class="error-message"></p>
+            <div id="paymentLinks" class="payment-links hidden"></div>
+            <div class="modal-buttons">
+                <button id="walletConfirmBtn" class="btn-bet">Confirm</button>
+                <button id="walletCancelBtn" class="btn-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentOverlay" class="overlay hidden">
+        <div class="modal payment-modal">
+            <h2>Payment Window</h2>
+            <p class="payment-subtitle">Razorpay package select karein. Successful payment ke baad wallet automatically credit ho jayega.</p>
+            <div class="offer-banner">
+                <div class="offer-badge">Limited Time Offer</div>
+                <div class="offer-values">
+                    <span class="offer-chip">Pay More</span>
+                    <span class="offer-plus">+</span>
+                    <span class="offer-chip bonus">Get Bonus</span>
+                </div>
+                <div class="offer-timer">
+                    <span>Available 24/7</span>
+                    <span>Instant Credit After Verify</span>
+                </div>
+            </div>
+            <div class="payment-summary">
+                <span>Selected Package</span>
+                <strong id="paymentAmountLabel">Rs 0</strong>
+            </div>
+            <div id="paymentPackages" class="payment-packages"></div>
+            <div class="payment-panel">
+                <div class="payment-qr payment-brand-box">
+                    <img id="razorpayLogo" class="payment-brand-image" src="assets/images/razorpay-logo.png" alt="Razorpay">
+                </div>
+                <p id="paymentMethodInfo" class="payment-info">Package select karke Razorpay checkout open karein.</p>
+                <input type="text" id="paymentReferenceInput" class="payment-reference-input hidden" placeholder="Enter Payment ID / Reference">
+                <p id="paymentStatus" class="payment-status"></p>
+            </div>
+            <div class="payment-trust-strip">
+                <span>Fast Pay</span>
+                <span>Secure</span>
+                <span>Razorpay</span>
+                <span>Bonus</span>
+            </div>
+            <div class="modal-buttons">
+                <button id="paymentProceedBtn" class="btn-bet">Pay Now</button>
+                <button id="paymentVerifyBtn" class="btn-bet hidden">Verify Payment</button>
+                <button id="paymentCancelBtn" class="btn-cancel">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container hidden">
+        <!-- Header -->
+        <header>
+            <div class="logo">Aviator 100% win</div>
+            <div class="header-right">
+                <div class="wallet">
+                    <span>Balance:</span>
+                    <span id="balanceDisplay">₹1000.00</span>
+                </div>
+                <div class="profile-icon" id="profileButton"></div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <div class="game-stage">
+            <div class="multiplier-overlay" id="multiplierDisplay">1.00x</div>
+            <div class="crash-message" id="crashMessage">CRASHED @ 1.00x</div>
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <!-- History -->
+        <div class="history-bar" id="historyBar">
+            <!-- History items will appear here -->
+        </div>
+
+        <!-- Live Bets -->
+        <div class="live-bets-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Bet (₹)</th>
+                        <th>Mult</th>
+                        <th>Win</th>
+                    </tr>
+                </thead>
+                <tbody id="liveBetsTableBody">
+                    <!-- Bets will be populated here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-area">
+            <div class="bet-panel">
+                <input type="number" id="betInput" value="5" min="5">
+                <button id="actionButton" class="btn-bet">BET</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="statusPopup" class="status-popup hidden" aria-live="polite">
+        <div class="status-popup-card">
+            <div class="status-popup-glow"></div>
+            <div class="status-popup-title">Withdrawal Locked</div>
+            <div id="statusPopupMessage" class="status-popup-message">Withdrawal Locked! Add ₹2000 to Continue</div>
+        </div>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

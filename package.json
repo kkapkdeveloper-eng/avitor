@@ -1,0 +1,16 @@
+{
+  "name": "game-wep-payment-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static game frontend with Razorpay payment verification backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.4",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "razorpay": "^2.9.6"
+  }
+}
